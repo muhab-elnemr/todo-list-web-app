@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECU TO-DO LIST</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <nav class="navbar navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+
+<img src="logo.png" width="60">
+
+ECU TO-DO LIST
+
+</a>
+
+</div>
+
+</nav>
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <span>ECU TO-DO LIST</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><button class="nav-link nav-btn active" data-view="all" type="button">All Tasks</button></li>
+          <li class="nav-item"><button class="nav-link nav-btn" data-view="active" type="button">Active</button></li>
+          <li class="nav-item"><button class="nav-link nav-btn" data-view="done" type="button">Done</button></li>
+          <li class="nav-item"><button class="nav-link nav-btn" data-view="overdue" type="button">Overdue</button></li>
+        </ul>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <button class="btn btn-outline-light btn-sm" id="themeToggleBtn" type="button">Dark Mode</button>
+          <button class="btn btn-outline-light btn-sm" id="clearDoneBtn" type="button">Clear Done</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid p-4 p-md-5 page-wrap">
+    <section class="card shadow-sm mb-4 border-0 rounded-4 hero-card">
+      <div class="card-body p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <div class="d-flex align-items-center gap-3 mb-3 hero-brand">
+<img src="logo.png" alt="Logo" width="190" height="85">              <div>
+                <h1 class="display-6 fw-bold mb-0">ECU TO-DO LIST</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="row g-3 text-center">
+              <div class="col-6 col-xl-3">
+                <div class="summary-box p-3 h-100">
+                  <span id="countAll" class="summary-number">0</span>       <span class="summary-label">All</span>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="summary-box p-3 h-100">
+                  <span id="countActive" class="summary-number">0</span>
+                  <span class="summary-label">Active</span>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="summary-box p-3 h-100">
+                  <span id="countDone" class="summary-number">0</span>
+                  <span class="summary-label">Done</span>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="summary-box p-3 h-100">
+                  <span id="countLate" class="summary-number">0</span>
+                  <span class="summary-label">Overdue</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm mb-4 border-0 rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">Add New Task</h2>
+
+        <form id="taskForm" class="row g-3 align-items-end">
+          <div class="col-12 col-lg-4">
+            <label for="taskTitle" class="form-label">Task</label>
+            <input id="taskTitle" class="form-control" type="text" placeholder="Type task..." autocomplete="off" required>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <label for="taskDate" class="form-label">Day</label>
+            <input id="taskDate" class="form-control" type="date">
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <label for="taskTime" class="form-label">Time</label>
+            <input id="taskTime" class="form-control" type="time">
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <label for="taskPriority" class="form-label">Priority</label>
+            <select id="taskPriority" class="form-select">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-lg-2 d-grid">
+            <button class="btn btn-primary btn-add" type="submit">Add Task</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card shadow-sm mb-4 border-0 rounded-4">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Tasks Board</h2>
+            <p class="small text-muted mb-0">Choose a simple order for the lists.</p>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 sort-area">
+            <label for="sortSelect" class="small fw-semibold text-muted mb-0">Sort by</label>
+            <select id="sortSelect" class="form-select form-select-sm sort-select">
+              <option value="newest" selected>Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="priority">Priority</option>
+              <option value="due">Due date</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-lg-4" data-panel="active" id="activeSection">
+        <section class="card shadow-sm border-0 rounded-4 h-100">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Active</h2>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle mb-0 task-table">
+                <thead class="table-light">
+                  <tr>
+                    <th>Task</th>
+                    <th style="width: 90px;">Time</th>
+                    <th style="width: 150px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="activeList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-4" data-panel="done" id="doneSection">
+        <section class="card shadow-sm border-0 rounded-4 h-100">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Done</h2>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle mb-0 task-table">
+                <thead class="table-light">
+                  <tr>
+                    <th>Task</th>
+                    <th style="width: 90px;">Time</th>
+                    <th style="width: 150px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="doneList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-4" data-panel="overdue" id="lateSection">
+        <section class="card shadow-sm border-0 rounded-4 h-100">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Overdue</h2>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle mb-0 task-table">
+                <thead class="table-light">
+                  <tr>
+                    <th>Task</th>
+                    <th style="width: 90px;">Time</th>
+                    <th style="width: 150px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="overdueList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
